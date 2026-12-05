@@ -195,11 +195,11 @@ The following options define how the API behaves.
 | `--rpc-access-control-origins <arg>`  | Specify a comma separated list of origins to allow cross origin resource sharing. This is useful if you want to use `monerod` API directly from a web browser via JavaScript (say in a pure-frontend web app scenario). With this option `monerod` will put proper HTTP CORS headers to its responses. You will also need to set `--rpc-login` if you use this option. Normally though, the API is used by backend app and this option isn't necessary.
 | `--disable-rpc-ban`                   | Do not ban hosts on RPC errors. May help to prevent monerod from banning traffic originating from the Tor daemon.
 | `--disable-md5`                       | Disable the MD5 algorithm for [HTTP Digest Access Authentication](https://datatracker.ietf.org/doc/html/rfc7616). When set, only the SHA-256 algorithm is offered in the `WWW-Authenticate` challenge and accepted in client responses. MD5 is retained by default for backwards compatibility with older clients that only support [RFC 2617](https://datatracker.ietf.org/doc/html/rfc2617). Enable this if you want to harden the RPC interface against the cryptographically broken MD5 hash and all your clients support SHA-256 [RFC 7616](https://datatracker.ietf.org/doc/html/rfc7616).<br><br>(=false)
-| `--zmq-rpc-bind-ip <arg>`             | IP for ZMQ RPC server to listen on.<br><br>(=127.0.0.1)
+| `--zmq-rpc-bind-ip <arg>`             | IP for ZMQ RPC server to listen on. **Exposing ZMQ RPC or ZMQ PUB to untrusted clients is unsafe.** Bind to a loopback address or restrict network access to trusted clients.<br><br>(=127.0.0.1)
 | `--zmq-rpc-bind-port <arg>`           | Port for ZMQ RPC server to listen on. <br><br> By default `18082` for mainnet, `38082` for stagenet, and `28082` for testnet.
-| `--confirm-zmq-rpc-external-bind`     | Confirm zmq-rpc-bind-ip value is NOT a loopback (local) IP
-| `--restricted-zmq-rpc`                | Restrict ZMQ RPC by disabling some sensitive methods; does not guarantee filtering of sensitive data.
-| `--zmq-pub <arg>`                     | Address for ZMQ pub - `tcp://ip:port` or `ipc://path`
+| `--confirm-zmq-rpc-external-bind`     | Confirm zmq-rpc-bind-ip value is NOT a loopback (local) IP. Exposing ZMQ RPC to untrusted clients is unsafe, even with `--restricted-zmq-rpc`. Limit access to trusted clients, for example with an SSH tunnel.
+| `--restricted-zmq-rpc`                | Restrict ZMQ RPC by disabling some sensitive methods; does not guarantee filtering of sensitive data. This does not make it safe to expose ZMQ RPC to untrusted clients.
+| `--zmq-pub <arg>`                     | Address for ZMQ PUB - `tcp://ip:port` or `ipc://path`. **Exposing ZMQ RPC or ZMQ PUB to untrusted clients is unsafe.** Bind to a loopback address or restrict network access to trusted clients.
 | `--no-zmq`                            | Disable ZMQ.
 
 #### Accepting Monero
