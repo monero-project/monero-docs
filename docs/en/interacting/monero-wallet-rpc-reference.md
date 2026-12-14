@@ -114,6 +114,7 @@ The suggested way is to have two wallet files for the same keys. One that is use
 |  `--daemon-ssl-allowed-fingerprints <arg>` | List of valid fingerprints of allowed RPC servers
 |  `--daemon-ssl-allow-any-cert`             | Allow any SSL certificate from the daemon
 |  `--daemon-ssl-allow-chained`              | Allow user (via --daemon-ssl-ca-certificates) chain certificates
+|  `--allow-mismatched-daemon-version`       | Allow communicating with a daemon that uses a different version
 
 ### Other Useful
 
@@ -160,6 +161,7 @@ The suggested way is to have two wallet files for the same keys. One that is use
 | `--wallet-file <arg>`       | Path to wallet. including filename
 | `--wallet-dir <arg>`        | Directory to create, store and access wallets
 | `--prompt-for-password`     | Prompts for password when not provided
+| `--no-initial-sync`         | Skip the initial wallet sync, so the RPC server starts listening for connections right away
 | `--max-concurrency <arg>`   | Max number of threads to use for a parallel job<br><br>(=0)
 
 ### Create new Wallet
