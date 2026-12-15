@@ -260,6 +260,9 @@ Use `help command_name` to learn more.
 
 `get_reserve_proof` -> `check_reserve_proof` - prove the balance
 
+!!! warning
+    A reserve proof reveals the transaction ID, output index and key image of every output it covers. The verifier can tell when those outputs are spent and which ring member is the real input; in other rings, those outputs can be ruled out as decoys. With `all`, this covers every unspent output in the wallet. Frozen outputs are excluded. Only share a reserve proof with someone you would trust with that information.
+
 `get_spend_proof` -> `check_spend_proof` - prove you made the payment
 
 `sign <file>` -> `verify <filename> <address> <signature>` - prove ownership of the address; allows to verify the file was signed by the owner of specific Monero address
