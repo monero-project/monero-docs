@@ -7,37 +7,37 @@ title: Hard Forks
 Monero uses scheduled network upgrades (hard forks) in order to introduce changes to consensus rules. Each upgrade activates at a fixed block height, and nodes that have not upgraded to a compatible release will reject the new blocks and "fall off" of the network.
 
 !!! info ""
-    Users and service providers should run current releases and upgrade before a scheduled network upgrade. The required software is published in advance of the activation height.
+    Users and service providers should run current releases and upgrade before a scheduled network upgrade. Compatible software is normally published in advance of the activation height, though this has not always been the case; the minimum release for v2 shipped ten days after activation, and the minimum release for v14 fixed a sync issue that was discovered at the fork.
 
-    Here, the "minimum" version is the first release that follows the new consensus rules. The "recommended" version may include bug fixes and other features that do not affect consensus logic.
+    Here, the "minimum" version is the first release that follows the new consensus rules. Later releases may include bug fixes and other changes that do not affect consensus, so always run the latest release.
 
 Upgrades usually come in pairs, with the first fork introducing a new format and allowing both old and new, and the second fork, roughly a day (720 blocks) later, forbidding the old format. This gives transactions which are already in the mempool time to be mined.
 
 ## Mainnet
 
-Dates are in the format of YYYY-MM-DD. Version 1 covers blocks 1 to 1009826.
+Dates are in the format of YYYY-MM-DD. Version 1 covers blocks 0 (genesis) to 1009826.
 
-| Height  | Date       | Version | Minimum   | Recommended | Summary                                                                        |
-| ------- | ---------- | ------- | --------- | ----------- | ------------------------------------------------------------------------------ |
-| 1009827 | 2016-03-22 | v2      | v0.9.4    | v0.9.4      | Ring size >= 3, 120 second block time, 60 kB penalty-free block size           |
-| 1141317 | 2016-09-21 | v3      | v0.9.4    | v0.10.0     | Coinbase split into denominations                                              |
-| 1220516 | 2017-01-05 | v4      | v0.10.1   | v0.10.2.1   | RingCT transactions allowed, dynamic fees                                      |
-| 1288616 | 2017-04-15 | v5      | v0.10.3.0 | v0.10.3.1   | 300 kB penalty-free block size, adjusted fee algorithm                         |
-| 1400000 | 2017-09-16 | v6      | v0.11.0.0 | v0.11.0.0   | RingCT required, ring size >= 5                                                |
-| 1546000 | 2018-04-06 | v7      | v0.12.0.0 | v0.12.3.0   | CryptoNight variant 1, ring size >= 7, sorted inputs                           |
-| 1685555 | 2018-10-18 | v8      | v0.13.0.0 | v0.13.0.4   | CryptoNight variant 2, Bulletproofs allowed, fixed ring size 11, per-byte fees |
-| 1686275 | 2018-10-19 | v9      | v0.13.0.0 | v0.13.0.4   | Bulletproofs required                                                          |
-| 1788000 | 2019-03-09 | v10     | v0.14.0.0 | v0.14.1.2   | CryptoNight-R, long-term block weight, more compact Bulletproofs format        |
-| 1788720 | 2019-03-10 | v11     | v0.14.0.0 | v0.14.1.2   | Old Bulletproofs format forbidden                                              |
-| 1978433 | 2019-11-30 | v12     | v0.15.0.0 | v0.16.0.0   | RandomX, >= 2 outputs, uniform ring size, 10 block spendable age               |
-| 2210000 | 2020-10-17 | v13     | v0.17.0.0 | v0.17.3.2   | CLSAG allowed, exact coinbase amount                                           |
-| 2210720 | 2020-10-18 | v14     | v0.17.1.1 | v0.17.3.2   | MLSAG forbidden                                                                |
-| 2688888 | 2022-08-13 | v15     | v0.18.0.0 | v0.18.5.4   | Ring size 16, Bulletproofs+, view tags, 2021 scaling                           |
-| 2689608 | 2022-08-14 | v16     | v0.18.0.0 | v0.18.5.4   | Old transaction formats forbidden, view tags required                          |
+| Height  | Date       | Version | Minimum   | Summary                                                                        |
+| ------- | ---------- | ------- | --------- | ------------------------------------------------------------------------------ |
+| 1009827 | 2016-03-23 | v2      | v0.9.4    | Ring size >= 3, 120 second block time, 60 kB penalty-free block size           |
+| 1141317 | 2016-09-22 | v3      | v0.9.4    | Coinbase split into denominations                                              |
+| 1220516 | 2017-01-10 | v4      | v0.10.1   | RingCT transactions allowed, dynamic fees                                      |
+| 1288616 | 2017-04-14 | v5      | v0.10.3.0 | 300 kB penalty-free block size, adjusted fee algorithm                         |
+| 1400000 | 2017-09-16 | v6      | v0.11.0.0 | RingCT required, ring size >= 5                                                |
+| 1546000 | 2018-04-06 | v7      | v0.12.0.0 | CryptoNight variant 1, ring size >= 7, sorted inputs                           |
+| 1685555 | 2018-10-18 | v8      | v0.13.0.2 | CryptoNight variant 2, Bulletproofs allowed, fixed ring size 11, per-byte fees |
+| 1686275 | 2018-10-19 | v9      | v0.13.0.2 | Bulletproofs required                                                          |
+| 1788000 | 2019-03-09 | v10     | v0.14.0.0 | CryptoNight-R, long-term block weight, more compact Bulletproofs format        |
+| 1788720 | 2019-03-12 | v11     | v0.14.0.0 | Old Bulletproofs format forbidden                                              |
+| 1978433 | 2019-11-30 | v12     | v0.15.0.0 | RandomX, >= 2 outputs, uniform ring size, 10 block spendable age               |
+| 2210000 | 2020-10-17 | v13     | v0.17.0.0 | CLSAG allowed, exact coinbase amount                                           |
+| 2210720 | 2020-10-18 | v14     | v0.17.1.1 | MLSAG forbidden                                                                |
+| 2688888 | 2022-08-13 | v15     | v0.18.0.0 | Ring size 16, Bulletproofs+, view tags, 2021 scaling                           |
+| 2689608 | 2022-08-14 | v16     | v0.18.0.0 | Old transaction formats forbidden, view tags required                          |
 
 ## Consensus changes
 
-The changes below are the rules enforced by `monerod` for blocks at or above each fork's activation height. The constants in parentheses are defined in [`cryptonote_config.h`](https://github.com/monero-project/monero/blob/master/src/cryptonote_config.h).
+The changes below are the rules enforced by `monerod` for blocks at or above each fork's activation height. Most of the constants in parentheses are defined in [`cryptonote_config.h`](https://github.com/monero-project/monero/blob/master/src/cryptonote_config.h). `RX_BLOCK_VERSION` is defined in [`src/crypto/hash-def.h`](https://github.com/monero-project/monero/blob/master/src/crypto/hash-def.h).
 
 ### v1
 
@@ -56,13 +56,13 @@ The changes below are the rules enforced by `monerod` for blocks at or above eac
 
 ### v3
 
-- Coinbase outputs must be valid decomposed amounts
-- Outputs of version 2 (RingCT) transactions must have a zero cleartext amount
+- Coinbase outputs must be valid decomposed amounts. This rule applies only during v3
 
 ### v4
 
 - Version 2 (RingCT) transactions are allowed
-- Dynamic fees (`HF_VERSION_DYNAMIC_FEE`)
+- Outputs of version 2 (RingCT) transactions must have a zero cleartext amount
+- Dynamic minimum fees (`HF_VERSION_DYNAMIC_FEE`), enforced when a daemon accepts a transaction into its pool. A miner can still include a transaction paying a lower fee in a valid block
 
 ### v5
 
@@ -85,8 +85,8 @@ The changes below are the rules enforced by `monerod` for blocks at or above eac
 - CryptoNight variant 2
 - Bulletproofs range proofs are allowed
 - Ring size fixed at exactly 11 (`HF_VERSION_MIN_MIXIN_10`)
-- Per-byte fees (`HF_VERSION_PER_BYTE_FEE`)
-- Maximum transaction size of half the penalty-free block size
+- Per-byte minimum fees (`HF_VERSION_PER_BYTE_FEE`), enforced when a daemon accepts a transaction into its pool
+- Maximum transaction weight of 149,400: half the minimum block weight (300,000) minus 600 reserved for the coinbase (`CRYPTONOTE_COINBASE_BLOB_RESERVED_SIZE`). Transaction weight can exceed the serialized size in bytes
 
 ### v9
 
@@ -100,7 +100,7 @@ The changes below are the rules enforced by `monerod` for blocks at or above eac
 
 ### v11
 
-- `RCTTypeBulletproof` is forbidden. Only `RCTTypeBulletproof2` is accepted
+- `RCTTypeBulletproof` is forbidden. RingCT transactions must use `RCTTypeBulletproof2`
 
 ### v12
 
@@ -120,7 +120,7 @@ The changes below are the rules enforced by `monerod` for blocks at or above eac
 
 ### v14
 
-- MLSAG ring signatures are forbidden. Only CLSAG is accepted
+- MLSAG ring signatures are forbidden. RingCT transactions must use CLSAG
     - Two MLSAG transactions that were in the mempool at the time of the fork are grandfathered in
 
 ### v15
@@ -132,8 +132,8 @@ The changes below are the rules enforced by `monerod` for blocks at or above eac
 
 ### v16
 
-- Ring size fixed at exactly 16
-- Bulletproofs (`RCTTypeBulletproof`, `RCTTypeBulletproof2`, `RCTTypeCLSAG`) are forbidden. Only Bulletproofs+ is accepted
+- Ring size fixed at exactly 16. As in earlier versions, a version 1 transaction may use a smaller ring when spending old pre-RingCT outputs that do not have enough decoys
+- Bulletproofs (`RCTTypeBulletproof`, `RCTTypeBulletproof2`, `RCTTypeCLSAG`) are forbidden. RingCT transactions must use Bulletproofs+ (`RCTTypeBulletproofPlus`)
 - All outputs must have view tags
 
 ## Stagenet and Testnet
@@ -142,7 +142,7 @@ The changes below are the rules enforced by `monerod` for blocks at or above eac
 
 | Version | Stagenet height | Testnet height |
 | ------- | --------------- | -------------- |
-| v1      | 1               | 1              |
+| v1      | 0               | 0              |
 | v2      | 32000           | 624634         |
 | v3      | 33000           | 800500         |
 | v4      | 34000           | 801219         |
