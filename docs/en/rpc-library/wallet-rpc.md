@@ -1886,6 +1886,9 @@ curl http://127.0.0.1:18088/json_rpc \
 
 Generate a signature to prove of an available amount in a wallet.
 
+!!! warning
+    A reserve proof reveals the transaction ID, output index and key image of every output it covers. The verifier can tell when those outputs are spent and which ring member is the real input; in other rings, those outputs can be ruled out as decoys. With `all`, this covers every unspent output in the wallet. Frozen outputs are excluded. Only share a reserve proof with someone you would trust with that information.
+
 Alias:  _None_.
 
 Inputs:
