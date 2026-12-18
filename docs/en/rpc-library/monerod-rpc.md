@@ -2832,7 +2832,7 @@ Example (Note: Some lists in the returned information have been truncated for di
 
 ```bash title="Request"
 curl http://127.0.0.1:18081/get_transaction_pool \
-  -H 'Content-Type: application/json'
+  -H 'Content-Type: application/json' -d '{}'
 ```
 
 ```json title="Response"
@@ -2888,7 +2888,7 @@ Example:
 
 ```bash title="Request"
 curl http://127.0.0.1:18081/get_transaction_pool_hashes \
-  -H 'Content-Type: application/json'
+  -H 'Content-Type: application/json' -d '{}'
 ```
 
 ```json title="Response"
@@ -2905,7 +2905,7 @@ curl http://127.0.0.1:18081/get_transaction_pool_hashes \
 
 ### **/get_transaction_pool_hashes.bin**
 
-Get hashes from transaction pool. Binary request.
+Get hashes from transaction pool. Despite the `.bin` suffix, this endpoint accepts JSON requests.
 
 Alias: _None_ .
 
@@ -2913,22 +2913,23 @@ Inputs: _None_ .
 
 Outputs:
 
+- _credits_ - unsigned int; If payment for RPC is enabled, the number of credits available to the requesting client. Otherwise, 0.
 - _status_ - string; General RPC error code. "OK" means everything looks good.
-- _tx_hashes_ - binary array of transaction hashes.
-- _untrusted_ - boolean; States if the result is obtained using the bootstrap mode, and is therefore not trusted (`true`), or when the daemon is fully synced and thus handles the RPC locally (`false`)
+- _top_hash_ - string; If payment for RPC is enabled, the hash of the highest block in the chain. Otherwise, empty.
+- _tx_hashes_ - binary blob of concatenated 32-byte transaction hashes. Omitted when the pool is empty.
 
-Example:
+Example with an empty transaction pool:
 
 ```bash title="Request"
 curl http://127.0.0.1:18081/get_transaction_pool_hashes.bin \
-  -H 'Content-Type: application/json'
+  -H 'Content-Type: application/json' -d '{}'
 ```
 
 ```json title="Response"
 {
+  "credits": 0,
   "status": "OK",
-  "tx_hashes": " ... ",
-  "untrusted": false
+  "top_hash": ""
 }
 ```
 
@@ -2969,7 +2970,7 @@ Example:
 
 ```bash title="Request"
 curl http://127.0.0.1:18081/get_transaction_pool_stats \
-  -H 'Content-Type: application/json'
+  -H 'Content-Type: application/json' -d '{}'
 ```
 
 ```json title="Response"
@@ -3281,7 +3282,7 @@ Example while mining:
 
 ```bash title="Request"
 curl http://127.0.0.1:18081/mining_status \
-  -H 'Content-Type: application/json'
+  -H 'Content-Type: application/json' -d '{}'
 ```
 
 ```json title="Response"
@@ -3310,7 +3311,7 @@ Example while not mining:
 
 ```bash title="Request"
 curl http://127.0.0.1:18081/mining_status \
-  -H 'Content-Type: application/json'
+  -H 'Content-Type: application/json' -d '{}'
 ```
 
 ```json title="Response"
@@ -3427,7 +3428,7 @@ Example:
 
 ```bash title="Request"
 curl http://127.0.0.1:18081/save_bc \
-  -H 'Content-Type: application/json'
+  -H 'Content-Type: application/json' -d '{}'
 ```
 
 ```json title="Response"
@@ -3614,7 +3615,7 @@ Categories are represented as a comma separated list of `<Category>:<level>` (si
   - _DEBUG_ 
   - _TRACE_ - lower level
 A level automatically includes higher level.
-By default, categories are set to `*:WARNING,net:FATAL,net.p2p:FATAL,net.cn:FATAL,global:INFO,verify:FATAL,stacktrace:INFO,logging:INFO,msgwriter:INFO`.
+By default, categories are set to `*:WARNING,net:FATAL,net.http:FATAL,net.ssl:FATAL,net.p2p:FATAL,net.cn:FATAL,daemon.rpc:FATAL,global:INFO,verify:FATAL,serialization:FATAL,daemon.rpc.payment:ERROR,stacktrace:INFO,logging:INFO,msgwriter:INFO`.
 Setting the categories to "" prevents any logs from being outputted.
 
 Alias: _None_ .
@@ -3627,7 +3628,6 @@ Outputs:
 
 - _categories_ - string; daemon log enabled categories
 - _status_ - string; General RPC error code. "OK" means everything looks good. Any other value means that something went wrong.
-- _untrusted_ - boolean; States if the result is obtained using the bootstrap mode, and is therefore not trusted (`true`), or when the daemon is fully synced and thus handles the RPC locally (`false`)
 
 Example to set all facilities to Security Level `Info`:
 
@@ -3642,23 +3642,21 @@ curl http://127.0.0.1:18081/set_log_categories \
 ```json title="Response"
 {
   "categories": "*:INFO",
-  "status": "OK",
-  "untrusted": false
+  "status": "OK"
 }
 ```
 
-Example without input to set the default categories:
+Example to restore the level-0 default categories:
 
 ```bash title="Request"
 curl http://127.0.0.1:18081/set_log_categories \
-  -H 'Content-Type: application/json'
+  -H 'Content-Type: application/json' -d '{"categories":"0"}'
 ```
 
 ```json title="Response"
 {
-  "categories": "*:WARNING,net:FATAL,net.p2p:FATAL,net.cn:FATAL,global:INFO,verify:FATAL,stacktrace:INFO,logging:INFO,msgwriter:INFO",
-  "status": "OK",
-  "untrusted": false
+  "categories": "*:WARNING,net:FATAL,net.http:FATAL,net.ssl:FATAL,net.p2p:FATAL,net.cn:FATAL,daemon.rpc:FATAL,global:INFO,verify:FATAL,serialization:FATAL,daemon.rpc.payment:ERROR,stacktrace:INFO,logging:INFO,msgwriter:INFO",
+  "status": "OK"
 }
 ```
 
@@ -3805,7 +3803,7 @@ Example:
 
 ```bash title="Request"
 curl http://127.0.0.1:18081/stop_daemon \
-  -H 'Content-Type: application/json'
+  -H 'Content-Type: application/json' -d '{}'
 ```
 
 ```json title="Response"
@@ -3833,7 +3831,7 @@ Example:
 
 ```bash title="Request"
 curl http://127.0.0.1:18081/stop_mining \
-  -H 'Content-Type: application/json'
+  -H 'Content-Type: application/json' -d '{}'
 ```
 
 ```json title="Response"
