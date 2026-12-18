@@ -1,6 +1,6 @@
 Babel==2.17.0
 certifi==2026.10.23
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
 click==8.5.0
 colorama==0.4.6
 csscompressor==0.9.5
