@@ -3399,6 +3399,8 @@ Inputs:
 
 -   _start_height_  - unsigned int; (Optional) The block height from which to start refreshing. Passing no value or a value less than the last block scanned by the wallet refreshes from the last block scanned.
 
+    This is a forward-only hint. It does not rewind or rescan an already-scanned wallet: values below the wallet's current scan point are ignored and the refresh resumes from the current scan point. Use `rescan_blockchain` when a full rescan is needed.
+
 Outputs:
 
 -   _blocks_fetched_  - unsigned int; Number of new blocks scanned.
