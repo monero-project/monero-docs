@@ -442,6 +442,8 @@ curl http://127.0.0.1:18088/json_rpc \
 
 Check a transaction in the blockchain with its secret key.
 
+`check_tx_key` does not verify payment IDs. To look up an incoming payment by payment ID, use [`get_payments`](#get_payments) on the receiving wallet.
+
 !!! warning
     A matching key proves an amount was paid **to** the given address in that tx. It does **not** mean those funds are still spendable (time lock, already spent, or burnt one-time address). Same caveat as InProofs/OutProofs — see [monero#8819](https://github.com/monero-project/monero/issues/8819#issue-1656289739).
 
