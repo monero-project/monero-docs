@@ -1801,7 +1801,7 @@ Inputs:
 Outputs:
 
 - _credits_ - unsigned int; Always 0. Retained for backward compatibility with the removed RPC payment feature.
-- _earliest_height_ - uint64; Activation height of the first scheduled hard fork whose version is at least the queried version. This may be in the past or future. If no such hard fork is scheduled, the value is 18446744073709551615 (UINT64_MAX).
+- _earliest_height_ - unsigned int; Activation height of the first scheduled hard fork whose version is at least the queried version. This may be in the past or future. If no such hard fork is scheduled, the value is 18446744073709551615 (UINT64_MAX).
 - _enabled_ - boolean; True if the queried hard-fork version is active or already superseded by the current version.
 - _state_ - unsigned int; Heuristic based only on wall-clock time relative to the approximate time of the newest hard fork this daemon knows about: 0 (likely forked; ≥ ~1 year ago), 1 (update may be needed; ≥ ~6 months ago), or 2 (ready; otherwise, including an upcoming fork). It can be 0 on up-to-date software if no newer hard fork has been configured for a long time. Independent of the queried version and of block votes.
 - _status_ - string; General RPC error code. "OK" means everything looks good.
